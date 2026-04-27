@@ -1,0 +1,288 @@
+:root {
+  /* Colores principales */
+  --color-bg-dark:       #0a0812;   /* fondo más oscuro (casi negro morado) */
+  --color-bg-section:    #110f1a;   /* fondo de secciones */
+  --color-bg-card:       #1a1728;   /* fondo de cards */
+  --color-bg-card-hover: #221f35;   /* fondo card al hacer hover */
+
+  /* Acentos / brillos */
+  --color-gold:          #e8b84b;   /* dorado principal - botones, highlights */
+  --color-gold-dark:     #c99a30;   /* dorado oscuro - hover de botones */
+  --color-amber:         #ff9d3a;   /* naranja cálido - íconos, badges */
+  --color-purple-light:  #a78bfa;   /* lila claro - detalles, líneas */
+
+  /* Textos */
+  --color-text-primary:  #f5f0e8;   /* blanco cálido - títulos */
+  --color-text-secondary:#b8afc8;   /* gris lila - subtítulos, párrafos */
+  --color-text-muted:    #6b6480;   /* gris apagado - texto de relleno */
+
+  /* Bordes */
+  --color-border:        rgba(232, 184, 75, 0.2);  /* borde dorado transparente */
+  --color-border-subtle: rgba(255, 255, 255, 0.07); /* borde muy sutil */
+
+  /* Tipografías */
+  --font-display: 'Playfair Display', Georgia, serif;  /* títulos con carácter */
+  --font-body:    'Poppins', sans-serif;  
+                /* cuerpo legible */
+
+  /* Espaciados consistentes */
+  --space-xs:   0.5rem;    /*  8px */
+  --space-sm:   1rem;      /* 16px */
+  --space-md:   1.5rem;    /* 24px */
+  --space-lg:   2.5rem;    /* 40px */
+  --space-xl:   5rem;      /* 80px */
+  --space-xxl:  8rem;      /* 128px */
+
+  /* Radios de borde */
+  --radius-sm:  4px;
+  --radius-md:  8px;
+  --radius-lg:  16px;
+  --radius-pill:50px;
+
+  /* Sombras */
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(232, 184, 75, 0.15);  /* brillo dorado suave */
+
+  /* Transiciones */
+  --transition-fast:   0.2s ease;
+  --transition-normal: 0.35s ease;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base del body */
+body {
+  font-family:      var(--font-body);
+  background-color: var(--color-bg-dark);
+  color:            var(--color-text-primary);
+  line-height:      1.7;
+  font-size:        16px;
+  /* Scroll suave al clicar links de ancla (#section) */
+  scroll-behavior:  smooth;
+}
+
+/* Imágenes siempre responsive dentro de su contenedor */
+img {
+  max-width: 100%;
+  display:   block;
+}
+
+/* Quita el estilo de lista por defecto */
+ul {
+  list-style: none;
+}
+
+/* Links sin subrayado por defecto */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* =============================================================
+   3. UTILIDADES GLOBALES
+   ============================================================= */
+
+/* .container — ancho máximo centrado (úsalo en todas las secciones) */
+.container {
+  max-width:    1200px;
+  margin-left:  auto;
+  margin-right: auto;
+  padding-left:  var(--space-md);
+  padding-right: var(--space-md);
+}
+
+/* .section__title — título principal de cada sección */
+.section__title {
+  font-family: var(--font-display);
+  font-size:   2.25rem;     /* 36px */
+  font-weight: 700;
+  color:       var(--color-text-primary);
+  text-align:  center;
+  margin-bottom: var(--space-xs);
+  /* Línea dorada debajo del título */
+  position: relative;
+  padding-bottom: var(--space-sm);
+}
+
+/* Línea decorativa debajo del título (pseudo-elemento) */
+.section__title::after {
+  content:    '';
+  position:   absolute;
+  bottom:     0;
+  left:       50%;
+  transform:  translateX(-50%);
+  width:      60px;
+  height:     2px;
+  background: var(--color-gold);
+  border-radius: var(--radius-pill);
+}
+
+/* Variante: título alineado a la izquierda (para sección "Sobre") */
+.section__title--left {
+  text-align: left;
+}
+.section__title--left::after {
+  left:      0;
+  transform: none;
+}
+
+/* .section__subtitle — subtítulo debajo del título de sección */
+.section__subtitle {
+  font-size:     1rem;
+  color:         var(--color-text-secondary);
+  text-align:    center;
+  margin-bottom: var(--space-lg);
+  font-weight:   300;
+}
+
+
+.encabezado {
+  background-color: #0a0a0a;
+}
+
+.header {
+  position:   fixed;          /* se queda arriba al hacer scroll */
+  top:        0;
+  left:       0;
+  right:      0;
+  z-index:    1000;           /* por encima de todo */
+  background: rgba(10, 8, 18, 0.92);  /* oscuro semitransparente */
+  backdrop-filter: blur(10px);        /* efecto cristal esmerilado */
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* Contenedor interior: logo a la izquierda, nav a la derecha */
+.header__inner {
+  display:        flex;
+  align-items:    center;
+  justify-content: space-between;
+  height:         72px;         /* altura fija del header */
+  gap:            var(--space-sm);
+}
+
+/* Logo / nombre del festival */
+.header__logo {
+  font-family:  var(--font-display);
+  font-size:    1.4rem;
+  font-weight:  700;
+  color:        var(--color-text-primary);
+  white-space:  nowrap;
+  transition:   color var(--transition-fast);
+}
+.header__logo:hover {
+  color: var(--color-gold);
+}
+
+/* La parte dorada del logo (.header__logo-accent) */
+.header__logo-accent {
+  color: var(--color-gold);
+}
+
+/* Contenedor de links de navegación */
+.header__nav {
+  display:     flex;
+  align-items: center;
+  gap:         var(--space-md);
+}
+
+/* Cada link del menú */
+.header__nav-link {
+  font-size:  0.875rem;   /* 14px */
+  font-weight: 400;
+  color:       var(--color-text-secondary);
+  transition:  color var(--transition-fast);
+  position:    relative;
+  padding-bottom: 2px;
+}
+
+/* Línea que aparece debajo del link al hacer hover */
+.header__nav-link::after {
+  content:    '';
+  position:   absolute;
+  bottom:     -2px;
+  left:       0;
+  width:      0;          /* empieza en 0 */
+  height:     1px;
+  background: var(--color-gold);
+  transition: width var(--transition-fast);
+}
+.header__nav-link:hover {
+  color: var(--color-text-primary);
+}
+.header__nav-link:hover::after {
+  width: 100%;            /* crece hasta el 100% al hacer hover */
+}
+
+#menuBtn {
+  display: none;
+}
+
+/* Botón CTA del header */
+.header__cta-btn {
+  background:    var(--color-gold);
+  color:         #0a0812;          /* texto oscuro sobre fondo dorado */
+  padding:       0.5rem 1.25rem;
+  border-radius: var(--radius-pill);
+  font-size:     0.875rem;
+  font-weight:   600;
+  transition:    background var(--transition-fast), transform var(--transition-fast);
+}
+.header__cta-btn:hover {
+  background: var(--color-gold-dark);
+  transform:  translateY(-1px);    /* sube ligeramente al hacer hover */
+}
+
+@media (max-width: 768px) {
+
+   #menuBtn {
+    display: block;
+    color: white;
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  } 
+
+  .header__nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: #0a0a0a;
+    width: 200px;
+  }
+
+  .header__nav.active {
+    display: flex;
+  }
+
+  .header__nav a {
+    color: white;
+    padding: 10px;
+  }
+
+
+
+}
+  
+
+
+#btnTop {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 15px;
+  font-size: 18px;
+  border: none;
+  border-radius: 50%;
+  background-color: #0a0a0a;
+  color: white;
+  cursor: pointer;
+  display: none;
+}
